@@ -105,3 +105,16 @@ Un nouvel utilisateur s'inscrira d'abord pour un compte en utilisant son e-mail.
 Pour toute question, préoccupation ou suggestion, n'hésitez pas à contacter l'un de nous à:
 
 * Ninjaroot-509 - stanleycastin19@gmail.com
+
+## URL compatibility
+
+Django entry point: `server/manage.py`. The route modules `server/quizz_app/urls.py`, `server/quizz_project/urls.py` use `django.urls.re_path` for regular expressions.
+
+In a disposable Python 3.12 environment, run:
+
+```sh
+python -m pip install "Django>=5.2,<5.3"
+python -m unittest discover -s checks -v
+```
+
+These isolated checks match sample paths without importing application settings, views or a database. They do not establish that the full application runs on Django 5.2.
